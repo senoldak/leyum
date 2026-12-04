@@ -12,6 +12,12 @@ const VARSAYILAN_TEMALAR = [
 ];
 
 async function main() {
+  // Anahtarsız gemini() simülasyona düşer ve taslak üretmez; üretim komutu bunu sessizce "taslak başarısız" diye geçmesin.
+  if (!process.env.GEMINI_API_KEY) {
+    console.error('Hata: GEMINI_API_KEY tanımlı değil. GitHub\'da depo secret\'ı olarak ekleyin (gh secret set GEMINI_API_KEY).');
+    process.exit(1);
+  }
+
   const args = process.argv.slice(2);
   const params = {};
   for (let i = 0; i < args.length; i += 2) {
