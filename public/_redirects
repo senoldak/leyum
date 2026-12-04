@@ -1,0 +1,11 @@
+# Cloudflare Pages 301 yönlendirmeleri (dil öneki olmadan gelen kurumsal URL'ler)
+/om-oss /no/om-oss/ 301
+/om-oss/ /no/om-oss/ 301
+/personvern /no/personvern/ 301
+/personvern/ /no/personvern/ 301
+/redaksjon /no/redaksjon/ 301
+/redaksjon/ /no/redaksjon/ 301
+/hakkimizda /tr/om-oss/ 301
+/hakkimizda/ /tr/om-oss/ 301
+/gizlilik /tr/personvern/ 301
+/gizlilik/ /tr/personvern/ 301

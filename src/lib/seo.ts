@@ -23,7 +23,9 @@ export function siteGraph(locale: Locale) {
         height: 512,
       },
       publishingPrinciples: `${SITE_URL}/${locale}/redaksjon/`,
+      masthead: `${SITE_URL}/${locale}/redaksjon/`,
       correctionsPolicy: `${SITE_URL}/${locale}/redaksjon/${correctionsAnchor}`,
+      description: loc.description,
       inLanguage: ['nb', 'tr'],
       knowsAbout: ['Vitenskap', 'Natur', 'Historie', 'Astronomi', 'Teknologi', 'Bilim', 'Doğa', 'Tarih', 'Uzay'],
     },
@@ -61,6 +63,8 @@ export function articleGraph(post: PostEntry, locale: Locale) {
 
   const entities = matchEntities(`${post.data.title} ${post.data.description}`, locale);
 
+  const modifiedDate = (post.data as { updated?: Date }).updated ?? post.data.date;
+
   return [
     {
       '@type': 'Article',
@@ -69,7 +73,7 @@ export function articleGraph(post: PostEntry, locale: Locale) {
       description: post.data.description,
       image: [imageUrl],
       datePublished: post.data.date.toISOString(),
-      dateModified: post.data.date.toISOString(),
+      dateModified: modifiedDate.toISOString(),
       author: { '@id': ORG_ID },
       publisher: { '@id': ORG_ID },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
